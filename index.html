@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Notes — Photo Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="kicker">Photo gallery</p>
+      <h1>Field Notes</h1>
+      <p class="lede">Landscapes, animals, desks and faces. A small, curated set of frames worth slowing down for.</p>
+      <dl class="stats">
+        <div><dt id="statPhotos">0</dt><dd>photos</dd></div>
+        <div><dt id="statCats">0</dt><dd>categories</dd></div>
+        <div><dt id="statLikes">0</dt><dd>favourites</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <div class="bar" id="bar">
+    <nav class="filters" id="filters" aria-label="Filter photos"></nav>
+    <label class="search">
+      <span class="sr">Search photos</span>
+      <input type="search" id="search" placeholder="Search photos">
+    </label>
+  </div>
+
+  <main>
+    <div class="masonry" id="masonry"></div>
+    <p class="none" id="none" hidden>No photos match that search. Try another word or switch category.</p>
+  </main>
+
+  <footer>Photos from picsum.photos. Replace them with your own in <code>script.js</code>.</footer>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <div class="lb-bg" id="lbBg"></div>
+    <div class="lb-top">
+      <span id="lbCount"></span>
+      <div class="lb-actions">
+        <button id="lbPlay" class="icon" aria-label="Start slideshow">▶</button>
+        <a id="lbOpen" class="icon" target="_blank" rel="noopener" aria-label="Open original">↗</a>
+        <button id="lbClose" class="icon" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <button class="lb-nav prev" id="lbPrev" aria-label="Previous photo">‹</button>
+    <figure>
+      <img id="lbImg" alt="">
+      <figcaption><strong id="lbTitle"></strong><span id="lbCat"></span></figcaption>
+    </figure>
+    <button class="lb-nav next" id="lbNext" aria-label="Next photo">›</button>
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
